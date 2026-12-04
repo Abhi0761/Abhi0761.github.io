@@ -4,607 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abhishek Kumar Verma | Portfolio</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#f7f8fc;color:#25283b;overflow-x:hidden}
+.container{width:90%;max-width:1100px;margin:auto}
+header{background:white;padding:17px 0;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0000000b;animation:slideDown .7s ease both}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#7058df;transition:.3s}
+.logo:hover{transform:scale(1.08)}
+nav a{text-decoration:none;color:#555;font-size:13px;font-weight:600;margin-left:18px;transition:.3s;display:inline-block}
+nav a:hover{color:#7058df;transform:translateY(-3px)}
+.hero{margin-top:35px;padding:55px 45px;border-radius:25px;background:linear-gradient(120deg,#dff5ff,#e9e4ff);display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;animation:heroEnter 1s ease both}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0;animation:fadeUp 1s .2s both}
+.hero h1 span{color:#7157db}
+.hero p{color:#5d6276;line-height:1.8;max-width:550px;font-size:14px;animation:fadeUp 1s .4s both}
+.tag{background:white;color:#7058df;padding:8px 15px;border-radius:30px;font-size:12px;font-weight:700;display:inline-block;animation:fadeUp .8s .1s both}
+.photo{width:210px;height:210px;border-radius:50%;border:7px solid white;object-fit:cover;box-shadow:0 10px 35px #7660ca33;flex-shrink:0;animation:photoFloat 4s ease-in-out infinite;transition:.4s}
+.photo:hover{transform:scale(1.06);box-shadow:0 15px 40px #7660ca55}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;margin:20px 8px 0 0;transition:.3s;animation:fadeUp .8s .5s both}
+.btn:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 8px 20px #00000020}
+.purple{background:#7157db;color:white}.blue{background:#348fda;color:white}.pink{background:#e76b9b;color:white}.green{background:#32a982;color:white}.orange{background:#e99a42;color:white}
+.section{margin-top:28px;padding:35px;border-radius:22px;animation:appear .8s ease both;transition:transform .4s,box-shadow .4s}
+.section h2{font-size:27px;margin-bottom:8px}
+.subtitle{font-size:13px;color:#686d7c;margin-bottom:25px}
+.about{background:#f0eaff}.education{background:#fff4d9}.skills{background:#e2f7f0}.projects{background:#ffe9ef}.contact{background:#e3f2ff;text-align:center}
+.box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.info-box{background:white;padding:22px;border-radius:15px;box-shadow:0 5px 18px #00000008;transition:.35s}
+.info-box:hover{transform:translateY(-7px);box-shadow:0 12px 28px #00000015}
+.info-box h3{font-size:17px;margin-bottom:10px}
+.info-box p{color:#6d7180;font-size:13px;line-height:1.8}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill{padding:20px 10px;background:white;border-radius:14px;text-align:center;font-size:14px;font-weight:700;transition:.35s;box-shadow:0 4px 12px #00000005}
+.skill:hover{transform:translateY(-7px) scale(1.05);box-shadow:0 10px 22px #00000012}
+.skill:nth-child(4n+1){color:#7157db}.skill:nth-child(4n+2){color:#278dc8}.skill:nth-child(4n+3){color:#e76b9b}.skill:nth-child(4n+4){color:#269a76}
+.project{background:white;border-radius:16px;padding:23px;transition:.35s;box-shadow:0 5px 18px #00000008}
+.project:hover{transform:translateY(-8px);box-shadow:0 14px 30px #00000015}
+.project h3{margin-bottom:10px;font-size:17px}
+.project p{font-size:13px;color:#707585;line-height:1.8}
+.project a{display:inline-block;margin-top:15px;text-decoration:none;font-size:13px;font-weight:700;transition:.3s}
+.project a:hover{transform:translateX(5px)}
+.contact p{font-size:14px;color:#606a7d;line-height:1.8}
+footer{text-align:center;padding:25px 10px;font-size:12px;color:#888}
+@keyframes slideDown{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+body.motion-enabled .section{opacity:0;transform:translateY(35px);animation:none}
+body.motion-enabled .section.visible{opacity:1;transform:translateY(0);transition:opacity .8s ease,transform .8s ease}
+.top-button{position:fixed;bottom:22px;right:22px;width:45px;height:45px;border:none;border-radius:50%;background:#7157db;color:white;font-size:22px;cursor:pointer;box-shadow:0 5px 18px #7157db55;opacity:0;visibility:hidden;transform:translateY(15px);transition:.3s;z-index:99}
+.top-button.show{opacity:1;visibility:visible;transform:translateY(0)}
+.top-button:hover{background:#5b43c4;transform:translateY(-5px)}
+@media(max-width:700px){
+.nav{flex-direction:column;gap:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{margin:0;font-size:11px}
+.hero{flex-direction:column-reverse;text-align:center;padding:35px 20px}
+.photo{width:165px;height:165px}
+.section{padding:25px 18px}
+.box-grid{grid-template-columns:1fr}
+.skill-grid{grid-template-columns:repeat(2,1fr)}
+.top-button{bottom:15px;right:15px}
 }
-
-body {
-  font-family: 'Poppins', sans-serif;
-  background: #f7f8fc;
-  color: #25283b;
-  overflow-x: hidden;
-}
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-}
-
-header {
-  background: white;
-  padding: 17px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 3px 15px #0000000b;
-  animation: slideDown .7s ease both;
-}
-
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #7058df;
-  transition: .3s;
-}
-
-.logo:hover {
-  transform: scale(1.08);
-}
-
-nav a {
-  text-decoration: none;
-  color: #555;
-  font-size: 13px;
-  font-weight: 600;
-  margin-left: 18px;
-  transition: .3s;
-  display: inline-block;
-}
-
-nav a:hover {
-  color: #7058df;
-  transform: translateY(-3px);
-}
-
-.hero {
-  margin-top: 35px;
-  padding: 55px 45px;
-  border-radius: 25px;
-  background: linear-gradient(120deg,#dff5ff,#e9e4ff);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  overflow: hidden;
-  animation: heroEnter 1s ease both;
-}
-
-.hero h1 {
-  font-size: clamp(30px,5vw,48px);
-  line-height: 1.2;
-  margin: 15px 0;
-  animation: fadeUp 1s .2s both;
-}
-
-.hero h1 span {
-  color: #7157db;
-}
-
-.hero p {
-  color: #5d6276;
-  line-height: 1.8;
-  max-width: 550px;
-  font-size: 14px;
-  animation: fadeUp 1s .4s both;
-}
-
-.tag {
-  background: white;
-  color: #7058df;
-  padding: 8px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-block;
-  animation: fadeUp .8s .1s both;
-}
-
-.photo {
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  border: 7px solid white;
-  object-fit: cover;
-  box-shadow: 0 10px 35px #7660ca33;
-  flex-shrink: 0;
-  animation: photoFloat 4s ease-in-out infinite;
-  transition: .4s;
-}
-
-.photo:hover {
-  transform: scale(1.06);
-  box-shadow: 0 15px 40px #7660ca55;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 20px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  margin: 20px 8px 0 0;
-  transition: .3s;
-  animation: fadeUp .8s .5s both;
-}
-
-.btn:hover {
-  transform: translateY(-5px) scale(1.04);
-  box-shadow: 0 8px 20px #00000020;
-}
-
-.purple { background: #7157db; color: white; }
-.blue { background: #348fda; color: white; }
-.pink { background: #e76b9b; color: white; }
-.green { background: #32a982; color: white; }
-.orange { background: #e99a42; color: white; }
-
-.section {
-  margin-top: 28px;
-  padding: 35px;
-  border-radius: 22px;
-  animation: appear .8s ease both;
-  transition: transform .4s, box-shadow .4s;
-}
-
-.section h2 {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  font-size: 13px;
-  color: #686d7c;
-  margin-bottom: 25px;
-}
-
-.about { background: #f0eaff; }
-.education { background: #fff4d9; }
-.skills { background: #e2f7f0; }
-.projects { background: #ffe9ef; }
-
-.contact {
-  background: #e3f2ff;
-  text-align: center;
-}
-
-.box-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 18px;
-}
-
-.info-box {
-  background: white;
-  padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 5px 18px #00000008;
-  transition: .35s;
-}
-
-.info-box:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 28px #00000015;
-}
-
-.info-box h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.info-box p {
-  color: #6d7180;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 13px;
-}
-
-.skill {
-  padding: 20px 10px;
-  background: white;
-  border-radius: 14px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  transition: .35s;
-  box-shadow: 0 4px 12px #00000005;
-}
-
-.skill:hover {
-  transform: translateY(-7px) scale(1.05);
-  box-shadow: 0 10px 22px #00000012;
-}
-
-.skill:nth-child(4n+1) { color: #7157db; }
-.skill:nth-child(4n+2) { color: #278dc8; }
-.skill:nth-child(4n+3) { color: #e76b9b; }
-.skill:nth-child(4n+4) { color: #269a76; }
-
-.project {
-  background: white;
-  border-radius: 16px;
-  padding: 23px;
-  transition: .35s;
-  box-shadow: 0 5px 18px #00000008;
-}
-
-.project:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 30px #00000015;
-}
-
-.project h3 {
-  margin-bottom: 10px;
-  font-size: 17px;
-}
-
-.project p {
-  font-size: 13px;
-  color: #707585;
-  line-height: 1.8;
-}
-
-.project a {
-  display: inline-block;
-  margin-top: 15px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.project a:hover {
-  transform: translateX(5px);
-}
-
-.contact p {
-  font-size: 14px;
-  color: #606a7d;
-  line-height: 1.8;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 10px;
-  font-size: 12px;
-  color: #888;
-}
-
-/* NEW ANIMATIONS */
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes heroEnter {
-  from { opacity: 0; transform: translateY(25px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes photoFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Scroll reveal */
-
-body.motion-enabled .section {
-  opacity: 0;
-  transform: translateY(35px);
-  animation: none;
-}
-
-body.motion-enabled .section.visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-/* Back to top button */
-
-.top-button {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  width: 45px;
-  height: 45px;
-  border: none;
-  border-radius: 50%;
-  background: #7157db;
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-  box-shadow: 0 5px 18px #7157db55;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px);
-  transition: .3s;
-  z-index: 99;
-}
-
-.top-button.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.top-button:hover {
-  background: #5b43c4;
-  transform: translateY(-5px);
-}
-
-@media(max-width:700px) {
-  .nav {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  nav a {
-    margin: 0;
-    font-size: 11px;
-  }
-
-  .hero {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding: 35px 20px;
-  }
-
-  .photo {
-    width: 165px;
-    height: 165px;
-  }
-
-  .section {
-    padding: 25px 18px;
-  }
-
-  .box-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skill-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .top-button {
-    bottom: 15px;
-    right: 15px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container nav">
-    <div class="logo">AKV.</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="container nav">
+<div class="logo">AKV.</div>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</div></header>
 <main class="container">
-
-<!-- HOME -->
-<section class="hero" id="home">
-  <div>
-    <span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
-    <h1>Hello, I'm<br><span>Abhishek Kumar Verma</span></h1>
-    <p>
-      B.Tech Student | Aspiring Developer
-      <br>
-      Passionate about technology, programming
-      and creating new things.
-    </p>
-    <a href="#projects" class="btn purple">My Projects ↗</a>
-    <a href="#contact" class="btn blue">Contact Me</a>
-  </div>
-
-  <!-- SAME DP: DO NOT CHANGE THIS FILE NAME -->
-  <img class="photo" src="profile.jpg"
-       alt="Abhishek Kumar Verma"
-       onerror="this.src='https://placehold.co/400x400/e9e4ff/7157db?text=AKV'">
+<section class="hero" id="home"><div>
+<span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
+<h1>Hello, I'm<br><span>Abhishek Kumar Verma</span></h1>
+<p>B.Tech Student | Aspiring Developer<br>Passionate about technology, programming and creating new things.</p>
+<a href="#projects" class="btn purple">My Projects ↗</a>
+<a href="#contact" class="btn blue">Contact Me</a>
+</div>
+<img class="photo" src="profile.jpg" alt="Abhishek Kumar Verma" onerror="this.src='https://placehold.co/400x400/e9e4ff/7157db?text=AKV'">
 </section>
-
-<!-- ABOUT -->
-<section class="section about" id="about">
-  <h2>💜 About Me</h2>
-  <p class="subtitle">Get to know me</p>
-
-  <div class="info-box">
-    <p>
-      Hello! I am Abhishek Kumar Verma, a B.Tech student
-      interested in programming, web development and technology.
-      I enjoy learning new skills and building useful projects.
-      My goal is to improve my knowledge and become a skilled developer.
-    </p>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section class="section education" id="education">
-  <h2>🎓 My Education</h2>
-  <p class="subtitle">My academic journey</p>
-
-  <div class="box-grid">
-    <div class="info-box">
-      <h3>🏫 B.Tech</h3>
-      <p>Currently pursuing Bachelor of Technology.</p>
-      <p>Second Year | Third Semester</p>
-    </div>
-
-    <div class="info-box">
-      <h3>📚 Class 12th</h3>
-      <p>Higher Secondary Education completed.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section skills" id="skills">
-  <h2>🚀 My Skills</h2>
-  <p class="subtitle">Technologies and tools I am learning</p>
-
-  <div class="skill-grid">
-    <div class="skill">HTML</div>
-    <div class="skill">CSS</div>
-    <div class="skill">Python</div>
-    <div class="skill">JavaScript</div>
-    <div class="skill">GitHub</div>
-    <div class="skill">C Programming</div>
-    <div class="skill">Web Design</div>
-    <div class="skill">Problem Solving</div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section projects" id="projects">
-  <h2>🌟 My Projects</h2>
-  <p class="subtitle">Some of my work and learning projects</p>
-
-  <div class="box-grid">
-    <div class="project">
-      <h3>📸 Face Attendance System</h3>
-      <p>
-        A project focused on face recognition
-        and attendance management.
-      </p>
-      <a href="#contact" class="pink">Work in Progress →</a>
-    </div>
-
-    <div class="project">
-      <h3>💻 Personal Portfolio</h3>
-      <p>
-        My personal website to showcase
-        my skills, education and projects.
-      </p>
-      <a href="https://github.com/Abhi0761/Abhi0761.github.io"
-         target="_blank" rel="noopener noreferrer" class="green">View on GitHub ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section contact" id="contact">
-  <h2>📩 Let's Connect</h2>
-  <p class="subtitle">I'd love to connect with you!</p>
-  <p>
-    Thank you for visiting my portfolio.
-    You can find me on GitHub.
-  </p>
-
-  <a class="btn purple"
-     href="https://github.com/Abhi0761"
-     target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-
-  <a class="btn pink" href="#home">Back to Top ↑</a>
-</section>
-
+<section class="section about" id="about"><h2>💜 About Me</h2><p class="subtitle">Get to know me</p>
+<div class="info-box"><p>Hello! I am Abhishek Kumar Verma, a B.Tech student interested in programming, web development and technology. I enjoy learning new skills and building useful projects. My goal is to improve my knowledge and become a skilled developer.</p></div></section>
+<section class="section education" id="education"><h2>🎓 My Education</h2><p class="subtitle">My academic journey</p>
+<div class="box-grid"><div class="info-box"><h3>🏫 B.Tech</h3><p>Currently pursuing Bachelor of Technology.</p><p>Second Year | Third Semester</p></div>
+<div class="info-box"><h3>📚 Class 12th</h3><p>Higher Secondary Education completed.</p></div></div></section>
+<section class="section skills" id="skills"><h2>🚀 My Skills</h2><p class="subtitle">Technologies and tools I am learning</p>
+<div class="skill-grid"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">Python</div><div class="skill">JavaScript</div><div class="skill">GitHub</div><div class="skill">C Programming</div><div class="skill">Web Design</div><div class="skill">Problem Solving</div></div></section>
+<section class="section projects" id="projects"><h2>🌟 My Projects</h2><p class="subtitle">Some of my work and learning projects</p>
+<div class="box-grid">
+<div class="project"><h3>📸 Face Attendance System</h3><p>A project focused on face recognition and attendance management.</p><a href="#contact" class="pink">Work in Progress →</a></div>
+<div class="project"><h3>💻 Personal Portfolio</h3><p>My personal website to showcase my skills, education and projects.</p><a href="https://github.com/Abhi0761/Abhi0761.github.io" target="_blank" rel="noopener noreferrer" class="green">View on GitHub ↗</a></div>
+<div class="project"><h3>🎮 Cyber Runner 3D</h3><p>A 3D endless runner game built with HTML, CSS, JavaScript and Three.js. Play, jump, slide and collect coins!</p><a href="game.html" target="_blank" rel="noopener noreferrer" class="blue">Play Game 🎮 ↗</a></div>
+</div></section>
+<section class="section contact" id="contact"><h2>📩 Let's Connect</h2><p class="subtitle">I'd love to connect with you!</p><p>Thank you for visiting my portfolio. You can find me on GitHub.</p>
+<a class="btn purple" href="https://github.com/Abhi0761" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+<a class="btn pink" href="#home">Back to Top ↑</a></section>
 </main>
-
 <button class="top-button" id="topButton" aria-label="Back to top">↑</button>
-
-<footer>
-  © <span id="year"></span> Abhishek Kumar Verma |
-  Made with ❤️
-</footer>
-
+<footer>© <span id="year"></span> Abhishek Kumar Verma | Made with ❤️</footer>
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* Reveal sections when scrolling */
-if ("IntersectionObserver" in window) {
-  document.body.classList.add("motion-enabled");
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
-
-  document.querySelectorAll(".section").forEach((section) => {
-    observer.observe(section);
-  });
+document.getElementById("year").textContent=new Date().getFullYear();
+if("IntersectionObserver" in window){
+ document.body.classList.add("motion-enabled");
+ const observer=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+ },{threshold:0.12});
+ document.querySelectorAll(".section").forEach((section)=>observer.observe(section));
 }
-
-/* Back to top button */
-const topButton = document.getElementById("topButton");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 300) {
-    topButton.classList.add("show");
-  } else {
-    topButton.classList.remove("show");
-  }
+const topButton=document.getElementById("topButton");
+window.addEventListener("scroll",()=>{
+ if(window.scrollY>300)topButton.classList.add("show");
+ else topButton.classList.remove("show");
 });
-
-topButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
+topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 </script>
-
 </body>
 </html>
