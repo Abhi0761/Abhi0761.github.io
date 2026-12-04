@@ -3,10 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Abhishek Kumar Verma - B.Tech Student and Aspiring AI Engineer">
 <title>Abhishek Kumar Verma | Portfolio</title>
+<meta name="description" content="Official portfolio of Abhishek Kumar Verma - B.Tech Student and Aspiring Developer.">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #070910;
+  --card: #101522;
+  --text: #f4f7ff;
+  --muted: #9ba7bd;
+  --cyan: #00e5ff;
+  --purple: #9b5cff;
+  --border: rgba(255,255,255,.10);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -14,423 +26,86 @@
   scroll-behavior: smooth;
 }
 
-:root {
-  --bg: #080d19;
-  --card: #111c30;
-  --blue: #38bdf8;
-  --text: #f1f5f9;
-  --muted: #a6b3c7;
-}
-
 body {
-  font-family: Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.7;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: var(--purple);
+  filter: blur(180px);
+  opacity: .13;
+  top: -180px;
+  left: -180px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  background: var(--cyan);
+  filter: blur(180px);
+  opacity: .10;
+  bottom: -200px;
+  right: -150px;
+  z-index: -1;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: #0b1425;
-  border-bottom: 1px solid #26344b;
-  padding: 16px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: var(--blue);
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-nav a {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-section {
-  padding: 80px 10%;
-  scroll-margin-top: 75px;
-}
-
-.hero {
-  min-height: 88vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 45px;
-  flex-wrap: wrap;
-}
-
-.hero-content {
-  flex: 1;
-  min-width: 270px;
-}
-
-.tag {
-  color: var(--blue);
-  letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 5vw, 60px);
-  line-height: 1.2;
-  margin: 20px 0;
-}
-
-.hero h1 span {
-  color: var(--blue);
-}
-
-.hero h2 {
-  font-size: 23px;
-  color: #d6e4f5;
-}
-
-.hero p {
-  color: var(--muted);
-  margin: 20px 0;
-  max-width: 600px;
-}
-
-.profile {
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #164e73, #172554);
-  border: 5px solid var(--blue);
-  box-shadow: 0 0 45px #38bdf855;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 75px;
-  font-weight: bold;
-  color: white;
+.container {
+  width: min(1100px, 90%);
   margin: auto;
 }
 
-.btn {
-  display: inline-block;
-  background: #0284c7;
-  color: white;
-  padding: 12px 23px;
-  border-radius: 8px;
-  margin: 8px 8px 0 0;
-  font-weight: bold;
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(7,9,16,.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  width: min(1100px, 90%);
+  margin: auto;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
   transition: .3s;
 }
 
-.btn:hover {
-  background: #0369a1;
-  transform: translateY(-3px);
-}
-
-.outline {
-  background: transparent;
-  border: 1px solid var(--blue);
-  color: var(--blue);
-}
-
-.title {
-  font-size: 35px;
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.title span {
-  color: var(--blue);
-}
-
-.about-box {
-  background: var(--card);
-  border: 1px solid #26344b;
-  border-radius: 15px;
-  padding: 30px;
-}
-
-.about-box p {
-  color: var(--muted);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid #26344b;
-  border-radius: 14px;
-  padding: 25px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--blue);
-  box-shadow: 0 8px 25px #38bdf81c;
-}
-
-.card h3 {
-  color: var(--blue);
-  margin-bottom: 12px;
-  font-size: 20px;
-}
-
-.card p {
-  color: var(--muted);
-}
-
-.info {
-  margin-bottom: 12px;
-  color: var(--muted);
-}
-
-.info strong {
-  color: white;
-}
-
-.skill {
-  display: inline-block;
-  padding: 9px 17px;
-  margin: 6px;
-  background: #142d48;
-  border: 1px solid #25658a;
-  border-radius: 25px;
-  color: #7dd3fc;
-}
-
-.contact {
-  text-align: center;
-  background: #0d1728;
-}
-
-.contact p {
-  color: var(--muted);
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  color: var(--muted);
-  border-top: 1px solid #26344b;
-  font-size: 14px;
-}
-
-@media(max-width: 650px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  section {
-    padding: 60px 7%;
-  }
-
-  .hero {
-    text-align: center;
-  }
-
-  .profile {
-    width: 200px;
-    height: 200px;
-    font-size: 60px;
-  }
-
-  .title {
-    font-size: 29px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">Abhishek.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO MY PORTFOLIO</div>
-
-    <h1>Hi, I'm <span>Abhishek Kumar Verma</span></h1>
-
-    <h2>Aspiring AI Engineer</h2>
-
-    <p>
-      I am a B.Tech student passionate about technology,
-      programming and innovation. I enjoy learning new
-      concepts, exploring Artificial Intelligence and
-      developing my technical knowledge to solve
-      real-world problems.
-    </p>
-
-    <a href="#projects" class="btn">Explore My Work</a>
-    <a href="#contact" class="btn outline">Contact Me</a>
-  </div>
-
-  <div class="profile">AKV</div>
-</section>
-
-<section id="about">
-  <h2 class="title">About <span>Me</span></h2>
-
-  <div class="about-box">
-    <p>
-      Hello! I am Abhishek Kumar Verma from Deoria,
-      Uttar Pradesh, India. I am currently pursuing
-      Bachelor of Technology (B.Tech) and studying
-      in my second year, third semester.
-
-      I am enthusiastic about technology, software
-      development and Artificial Intelligence.
-      I believe in continuous learning, practical
-      experience and improving my skills every day.
-
-      My goal is to grow as a technology professional
-      and build innovative projects that can make
-      a positive difference.
-    </p>
-  </div>
-</section>
-
-<section id="education">
-  <h2 class="title">My <span>Education</span></h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Bachelor of Technology</h3>
-      <p class="info"><strong>Institute:</strong>
-      SR Group of Institute and Management of Technology</p>
-      <p class="info"><strong>Location:</strong>
-      Lucknow, Uttar Pradesh</p>
-      <p class="info"><strong>Year:</strong>
-      Second Year</p>
-      <p class="info"><strong>Semester:</strong>
-      Third Semester</p>
-      <p>Currently pursuing B.Tech.</p>
-    </div>
-
-    <div class="card">
-      <h3>Class 12th</h3>
-      <p class="info"><strong>Board:</strong> UP Board</p>
-    
-      <p>Successfully completed higher secondary education.</p>
-    </div>
-
-  </div>
-</section>
-
-<section id="skills">
-  <h2 class="title">My <span>Skills & Interests</span></h2>
-
-  <div class="about-box">
-    <p style="text-align:center;color:#a6b3c7;">
-      Areas I am interested in learning and developing:
-    </p>
-
-    <div style="text-align:center;margin-top:20px;">
-      <span class="skill">Python</span>
-      <span class="skill">HTML</span>
-      <span class="skill">CSS</span>
-      <span class="skill">Artificial Intelligence</span>
-      <span class="skill">Machine Learning</span>
-      <span class="skill">Technology</span>
-      <span class="skill">Problem Solving</span>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2 class="title">My <span>Projects</span></h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Library Management System</h3>
-      <p>
-        A project concept for managing library books,
-        student information and library records.
-      </p>
-      <p style="margin-top:12px;color:#38bdf8;">
-        Python Project
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Personal Portfolio Website</h3>
-      <p>
-        A personal website to showcase my education,
-        interests and professional journey.
-      </p>
-      <p style="margin-top:12px;color:#38bdf8;">
-        HTML & CSS
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <h2 class="title">Let's <span>Connect</span></h2>
-
-  <p>
-    Thank you for visiting my portfolio.
-    You can explore my GitHub profile below.
-  </p>
-
-  <a
-    class="btn"
-    href="https://github.com/Abhi0761"
-    target="_blank"
-    rel="noopener noreferrer">
-    Visit My GitHub
-  </a>
-
-</section>
-
-<footer>
-  <p>© 2026 Abhishek Kumar Verma. All Rights Reserved.</p>
-  <p>Designed with passion and dedication.</p>
-</footer>
-
-</body>
-</html>
+.nav-links a:hover {
