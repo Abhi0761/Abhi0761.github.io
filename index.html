@@ -1,28 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="Abhishek Kumar Verma's personal portfolio.">
 
     <title>Abhishek Kumar Verma | Portfolio</title>
 
-    <!-- Google Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* =========================================================
-           1. GLOBAL STYLES
-        ========================================================= */
-
+        /* GLOBAL */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             scroll-behavior: smooth;
+        }
+
+        :root {
+            --purple: #7157db;
+            --blue: #348fda;
+            --pink: #e76b9b;
+            --green: #32a982;
         }
 
         body {
@@ -38,19 +39,22 @@
             margin: auto;
         }
 
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #7157db88;
+            outline-offset: 4px;
+        }
 
-        /* =========================================================
-           2. HEADER & NAVIGATION
-        ========================================================= */
-
+        /* HEADER */
         header {
-            background: white;
+            background: #ffffffed;
+            backdrop-filter: blur(12px);
             padding: 17px 0;
             position: sticky;
             top: 0;
             z-index: 100;
             box-shadow: 0 3px 15px #0000000b;
-            animation: slideDown 0.7s ease both;
+            animation: slideDown .7s ease both;
         }
 
         .nav {
@@ -62,8 +66,9 @@
         .logo {
             font-size: 25px;
             font-weight: 800;
-            color: #7058df;
-            transition: 0.3s;
+            color: var(--purple);
+            letter-spacing: -1px;
+            transition: .3s;
         }
 
         .logo:hover {
@@ -76,20 +81,33 @@
             font-size: 13px;
             font-weight: 600;
             margin-left: 18px;
-            transition: 0.3s;
+            transition: .3s;
             display: inline-block;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            border-radius: 5px;
+            background: var(--purple);
+            transition: .3s;
         }
 
         nav a:hover {
-            color: #7058df;
-            transform: translateY(-3px);
+            color: var(--purple);
+            transform: translateY(-2px);
         }
 
+        nav a:hover::after {
+            width: 100%;
+        }
 
-        /* =========================================================
-           3. HERO / HOME SECTION
-        ========================================================= */
-
+        /* HERO */
         .hero {
             margin-top: 35px;
             padding: 55px 45px;
@@ -100,18 +118,50 @@
             justify-content: space-between;
             gap: 25px;
             overflow: hidden;
+            position: relative;
+            border: 1px solid white;
+            box-shadow: 0 12px 35px #a9b8df22;
             animation: heroEnter 1s ease both;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 190px;
+            height: 190px;
+            right: 25%;
+            top: -125px;
+            background: #ffffff66;
+        }
+
+        .hero::after {
+            width: 130px;
+            height: 130px;
+            left: -75px;
+            bottom: -75px;
+            background: #c8baff55;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
         .hero h1 {
             font-size: clamp(30px, 5vw, 48px);
             line-height: 1.2;
             margin: 15px 0;
-            animation: fadeUp 1s 0.2s both;
+            animation: fadeUp 1s .2s both;
         }
 
         .hero h1 span {
-            color: #7157db;
+            color: var(--purple);
         }
 
         .hero p {
@@ -119,42 +169,85 @@
             line-height: 1.8;
             max-width: 550px;
             font-size: 14px;
-            animation: fadeUp 1s 0.4s both;
+            animation: fadeUp 1s .4s both;
         }
 
         .tag {
-            background: white;
-            color: #7058df;
+            background: #ffffffd9;
+            color: var(--purple);
             padding: 8px 15px;
             border-radius: 30px;
             font-size: 12px;
             font-weight: 700;
             display: inline-block;
-            animation: fadeUp 0.8s 0.1s both;
+            box-shadow: 0 4px 14px #7157db12;
+        }
+
+        /* TYPING ANIMATION */
+        .typing-line {
+            min-height: 28px;
+            margin: 2px 0 8px;
+            color: #52617d;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .typing-text {
+            color: var(--purple);
+        }
+
+        .typing-text::after {
+            content: "|";
+            margin-left: 3px;
+            color: var(--pink);
+            animation: blink .8s steps(2, start) infinite;
+        }
+
+        /* PROFILE PHOTO */
+        .photo-wrap {
+            width: 230px;
+            height: 230px;
+            padding: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(
+                #7157db,
+                #77c9ec,
+                #f19abb,
+                #7157db
+            );
+            box-shadow: 0 12px 35px #7660ca33;
+            animation: photoFloat 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .photo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 2px dashed #ffffffb8;
+            animation: spin 18s linear infinite;
         }
 
         .photo {
-            width: 210px;
-            height: 210px;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            border: 7px solid white;
+            border: 5px solid white;
             object-fit: cover;
-            box-shadow: 0 10px 35px #7660ca33;
-            flex-shrink: 0;
-            animation: photoFloat 4s ease-in-out infinite;
-            transition: 0.4s;
+            background: #e9e4ff;
+            transition: transform .4s;
         }
 
-        .photo:hover {
-            transform: scale(1.06);
-            box-shadow: 0 15px 40px #7660ca55;
+        .photo-wrap:hover .photo {
+            transform: scale(1.045);
         }
 
-
-        /* =========================================================
-           4. BUTTONS
-        ========================================================= */
-
+        /* BUTTONS */
         .btn {
             display: inline-block;
             padding: 12px 20px;
@@ -163,8 +256,8 @@
             font-size: 13px;
             font-weight: 700;
             margin: 20px 8px 0 0;
-            transition: 0.3s;
-            animation: fadeUp 0.8s 0.5s both;
+            transition: .3s;
+            box-shadow: 0 5px 14px #0000000c;
         }
 
         .btn:hover {
@@ -173,22 +266,22 @@
         }
 
         .purple {
-            background: #7157db;
+            background: var(--purple);
             color: white;
         }
 
         .blue {
-            background: #348fda;
+            background: var(--blue);
             color: white;
         }
 
         .pink {
-            background: #e76b9b;
+            background: var(--pink);
             color: white;
         }
 
         .green {
-            background: #32a982;
+            background: var(--green);
             color: white;
         }
 
@@ -197,17 +290,14 @@
             color: white;
         }
 
-
-        /* =========================================================
-           5. COMMON SECTION STYLES
-        ========================================================= */
-
+        /* COMMON SECTIONS */
         .section {
             margin-top: 28px;
             padding: 35px;
             border-radius: 22px;
-            animation: appear 0.8s ease both;
-            transition: transform 0.4s, box-shadow 0.4s;
+            animation: appear .8s ease both;
+            transition: .4s;
+            border: 1px solid #ffffffb8;
         }
 
         .section h2 {
@@ -215,10 +305,20 @@
             margin-bottom: 8px;
         }
 
+        .section h2::after {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--purple), #e99abb);
+        }
+
         .subtitle {
             font-size: 13px;
             color: #686d7c;
-            margin-bottom: 25px;
+            margin: 12px 0 25px;
         }
 
         .about {
@@ -242,11 +342,12 @@
             text-align: center;
         }
 
+        .contact h2::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-        /* =========================================================
-           6. ABOUT & EDUCATION CARDS
-        ========================================================= */
-
+        /* ABOUT AND EDUCATION */
         .box-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -258,7 +359,8 @@
             padding: 22px;
             border-radius: 15px;
             box-shadow: 0 5px 18px #00000008;
-            transition: 0.35s;
+            transition: .35s;
+            border: 1px solid white;
         }
 
         .info-box:hover {
@@ -277,11 +379,7 @@
             line-height: 1.8;
         }
 
-
-        /* =========================================================
-           7. SKILLS SECTION
-        ========================================================= */
-
+        /* SKILLS */
         .skill-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -291,46 +389,91 @@
         .skill {
             padding: 20px 10px;
             background: white;
+            border: 1px solid white;
             border-radius: 14px;
             text-align: center;
             font-size: 14px;
             font-weight: 700;
-            transition: 0.35s;
+            transition: .35s;
             box-shadow: 0 4px 12px #00000005;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill::before {
+            content: "";
+            position: absolute;
+            width: 55px;
+            height: 100%;
+            top: 0;
+            left: -80px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ffffffaa,
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: left .55s;
+        }
+
+        .skill:hover::before {
+            left: 120%;
         }
 
         .skill:hover {
-            transform: translateY(-7px) scale(1.05);
+            transform: translateY(-7px) scale(1.04);
             box-shadow: 0 10px 22px #00000012;
         }
 
-        .skill:nth-child(4n + 1) {
-            color: #7157db;
+        .skill:nth-child(4n+1) {
+            color: var(--purple);
         }
 
-        .skill:nth-child(4n + 2) {
+        .skill:nth-child(4n+2) {
             color: #278dc8;
         }
 
-        .skill:nth-child(4n + 3) {
-            color: #e76b9b;
+        .skill:nth-child(4n+3) {
+            color: var(--pink);
         }
 
-        .skill:nth-child(4n + 4) {
+        .skill:nth-child(4n+4) {
             color: #269a76;
         }
 
-
-        /* =========================================================
-           8. PROJECTS SECTION
-        ========================================================= */
-
+        /* PROJECTS */
         .project {
             background: white;
+            border: 1px solid white;
             border-radius: 16px;
             padding: 23px;
-            transition: 0.35s;
+            transition: .35s;
             box-shadow: 0 5px 18px #00000008;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--purple),
+                #79c8e8,
+                #f19abb
+            );
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: .35s;
+        }
+
+        .project:hover::before {
+            transform: scaleX(1);
         }
 
         .project:hover {
@@ -355,22 +498,22 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: 700;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .project a:hover {
             transform: translateX(5px);
         }
 
-
-        /* =========================================================
-           9. CONTACT & FOOTER
-        ========================================================= */
-
+        /* CONTACT AND FOOTER */
         .contact p {
             font-size: 14px;
             color: #606a7d;
             line-height: 1.8;
+        }
+
+        .contact-actions {
+            margin-top: 5px;
         }
 
         footer {
@@ -380,17 +523,12 @@
             color: #888;
         }
 
-
-        /* =========================================================
-           10. ANIMATIONS
-        ========================================================= */
-
+        /* ANIMATIONS */
         @keyframes slideDown {
             from {
                 opacity: 0;
                 transform: translateY(-25px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -400,9 +538,8 @@
         @keyframes heroEnter {
             from {
                 opacity: 0;
-                transform: translateY(25px) scale(0.98);
+                transform: translateY(25px) scale(.98);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -414,7 +551,6 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -425,7 +561,6 @@
             0%, 100% {
                 transform: translateY(0);
             }
-
             50% {
                 transform: translateY(-9px);
             }
@@ -436,18 +571,25 @@
                 opacity: 0;
                 transform: translateY(25px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
+        @keyframes blink {
+            to {
+                visibility: hidden;
+            }
+        }
 
-        /* =========================================================
-           11. SCROLL REVEAL & BACK-TO-TOP BUTTON
-        ========================================================= */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
 
+        /* SCROLL REVEAL */
         body.motion-enabled .section {
             opacity: 0;
             transform: translateY(35px);
@@ -457,9 +599,10 @@
         body.motion-enabled .section.visible {
             opacity: 1;
             transform: translateY(0);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transition: opacity .8s, transform .8s;
         }
 
+        /* BACK TO TOP */
         .top-button {
             position: fixed;
             bottom: 22px;
@@ -468,7 +611,7 @@
             height: 45px;
             border: none;
             border-radius: 50%;
-            background: #7157db;
+            background: var(--purple);
             color: white;
             font-size: 22px;
             cursor: pointer;
@@ -476,7 +619,7 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(15px);
-            transition: 0.3s;
+            transition: .3s;
             z-index: 99;
         }
 
@@ -491,11 +634,7 @@
             transform: translateY(-5px);
         }
 
-
-        /* =========================================================
-           12. RESPONSIVE DESIGN
-        ========================================================= */
-
+        /* MOBILE RESPONSIVE */
         @media (max-width: 700px) {
             .nav {
                 flex-direction: column;
@@ -520,9 +659,14 @@
                 padding: 35px 20px;
             }
 
-            .photo {
-                width: 165px;
-                height: 165px;
+            .photo-wrap {
+                width: 185px;
+                height: 185px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .section {
@@ -543,19 +687,29 @@
             }
         }
 
+        @media (max-width: 380px) {
+            .container {
+                width: 92%;
+            }
 
-        /* =========================================================
-           13. ACCESSIBILITY: REDUCED MOTION
-        ========================================================= */
+            .hero h1 {
+                font-size: 29px;
+            }
 
+            .section h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* ACCESSIBILITY */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
             *::after {
-                animation-duration: 0.01ms !important;
+                animation-duration: .01ms !important;
                 animation-iteration-count: 1 !important;
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -563,15 +717,12 @@
 
 <body>
 
-    <!-- =========================================================
-         HEADER & NAVIGATION
-    ========================================================== -->
-
+    <!-- HEADER -->
     <header>
         <div class="container nav">
             <div class="logo">AKV.</div>
 
-            <nav>
+            <nav aria-label="Main navigation">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#education">Education</a>
@@ -582,45 +733,57 @@
         </div>
     </header>
 
-
     <main class="container">
 
-        <!-- =====================================================
-             HOME SECTION
-        ====================================================== -->
-
+        <!-- HOME -->
         <section class="hero" id="home">
-            <div>
-                <span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
+
+            <div class="hero-content">
+
+                <span class="tag">
+                    WELCOME TO MY PORTFOLIO ✨
+                </span>
 
                 <h1>
                     Hello, I'm<br>
                     <span>Abhishek Kumar Verma</span>
                 </h1>
 
+                <div class="typing-line">
+                    <span class="typing-text" id="typingText">
+                        B.Tech Student
+                    </span>
+                </div>
+
                 <p>
-                    B.Tech Student | Aspiring Developer<br>
                     Passionate about technology, programming and creating new things.
+                    I enjoy learning new skills and building useful projects.
                 </p>
 
-                <a href="#projects" class="btn purple">My Projects ↗</a>
-                <a href="#contact" class="btn blue">Contact Me</a>
+                <a href="#projects" class="btn purple">
+                    My Projects ↗
+                </a>
+
+                <a href="#contact" class="btn blue">
+                    Contact Me
+                </a>
+
             </div>
 
-            <img
-                class="photo"
-                src="profile.jpg"
-                alt="Abhishek Kumar Verma"
-                onerror="this.src='https://placehold.co/400x400/e9e4ff/7157db?text=AKV'"
-            >
+            <div class="photo-wrap">
+                <img
+                    class="photo"
+                    src="profile.jpg"
+                    alt="Abhishek Kumar Verma"
+                    onerror="this.src='https://placehold.co/400x400/e9e4ff/7157db?text=AKV'"
+                >
+            </div>
+
         </section>
 
-
-        <!-- =====================================================
-             ABOUT SECTION
-        ====================================================== -->
-
+        <!-- ABOUT -->
         <section class="section about" id="about">
+
             <h2>💜 About Me</h2>
             <p class="subtitle">Get to know me</p>
 
@@ -632,18 +795,17 @@
                     knowledge and become a skilled developer.
                 </p>
             </div>
+
         </section>
 
-
-        <!-- =====================================================
-             EDUCATION SECTION
-        ====================================================== -->
-
+        <!-- EDUCATION -->
         <section class="section education" id="education">
+
             <h2>🎓 My Education</h2>
             <p class="subtitle">My academic journey</p>
 
             <div class="box-grid">
+
                 <div class="info-box">
                     <h3>🏫 B.Tech</h3>
                     <p>Currently pursuing Bachelor of Technology.</p>
@@ -654,19 +816,20 @@
                     <h3>📚 Class 12th</h3>
                     <p>Higher Secondary Education completed.</p>
                 </div>
+
             </div>
+
         </section>
 
-
-        <!-- =====================================================
-             SKILLS SECTION
-        ====================================================== -->
-
+        <!-- SKILLS -->
         <section class="section skills" id="skills">
+
             <h2>🚀 My Skills</h2>
+            
             <p class="subtitle">Technologies and tools I am learning</p>
 
             <div class="skill-grid">
+
                 <div class="skill">HTML</div>
                 <div class="skill">CSS</div>
                 <div class="skill">Python</div>
@@ -675,35 +838,43 @@
                 <div class="skill">C Programming</div>
                 <div class="skill">Web Design</div>
                 <div class="skill">Problem Solving</div>
+
             </div>
+
         </section>
 
-
-        <!-- =====================================================
-             PROJECTS SECTION
-        ====================================================== -->
-
+        <!-- PROJECTS -->
         <section class="section projects" id="projects">
+
             <h2>🌟 My Projects</h2>
             <p class="subtitle">Some of my work and learning projects</p>
 
             <div class="box-grid">
 
-                <!-- Project 1: Face Attendance System -->
+                <!-- Project 1 -->
                 <div class="project">
+
                     <h3>📸 Face Attendance System</h3>
+
                     <p>
                         A project focused on face recognition and attendance management.
                     </p>
-                    <a href="#contact" class="pink">Work in Progress →</a>
+
+                    <a href="#contact" class="pink">
+                        Work in Progress →
+                    </a>
+
                 </div>
 
-                <!-- Project 2: Personal Portfolio -->
+                <!-- Project 2 -->
                 <div class="project">
+
                     <h3>💻 Personal Portfolio</h3>
+
                     <p>
                         My personal website to showcase my skills, education and projects.
                     </p>
+
                     <a
                         href="https://github.com/Abhi0761/Abhi0761.github.io"
                         target="_blank"
@@ -712,15 +883,19 @@
                     >
                         View on GitHub ↗
                     </a>
+
                 </div>
 
-                <!-- Project 3: Cyber Runner 3D -->
+                <!-- Project 3 -->
                 <div class="project">
+
                     <h3>🎮 Cyber Runner 3D</h3>
+
                     <p>
                         A 3D endless runner game built with HTML, CSS, JavaScript and
                         Three.js. Play, jump, slide and collect coins!
                     </p>
+
                     <a
                         href="game.html"
                         target="_blank"
@@ -729,105 +904,169 @@
                     >
                         Play Game 🎮 ↗
                     </a>
+
                 </div>
 
             </div>
+
         </section>
 
-
-        <!-- =====================================================
-             CONTACT SECTION
-        ====================================================== -->
-
+        <!-- CONTACT -->
         <section class="section contact" id="contact">
+
             <h2>📩 Let's Connect</h2>
             <p class="subtitle">I'd love to connect with you!</p>
 
-            <p> 
-             Thank you for visiting my portfolio. You can find me on GitHub.
+            <p>
+                Thank you for visiting my portfolio. You can find me on GitHub.
             </p>
 
-            <a
-                class="btn purple"
-                href="https://github.com/Abhi0761"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub Profile ↗
-            </a>
+            <div class="contact-actions">
 
-            <a class="btn pink" href="#home">Back to Top ↑</a>
+                <a
+                    class="btn purple"
+                    href="https://github.com/Abhi0761"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub Profile ↗
+                </a>
+
+                <a class="btn pink" href="#home">
+                    Back to Top ↑
+                </a>
+
+            </div>
+
         </section>
 
     </main>
 
-
-    <!-- BACK-TO-TOP BUTTON -->
-
+    <!-- BACK TO TOP -->
     <button class="top-button" id="topButton" aria-label="Back to top">
         ↑
     </button>
 
-
     <!-- FOOTER -->
-
     <footer>
         © <span id="year"></span> Abhishek Kumar Verma | Made with ❤️
     </footer>
 
-
-    <!-- =========================================================
-         JAVASCRIPT: PAGE INTERACTIONS
-    ========================================================== -->
-
+    <!-- JAVASCRIPT -->
     <script>
-        // Automatically update the copyright year.
-        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Automatically update copyright year.
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
 
 
-        // Reveal sections when they enter the screen.
+        // Typing animation.
+        const typingText = document.getElementById("typingText");
+
+        const roles = [
+            "B.Tech Student",
+            "Aspiring Developer",
+            "Web Development Learner",
+            "Programmer"
+        ];
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (typingText && !reduceMotion) {
+
+            let roleIndex = 0;
+            let characterIndex = roles[0].length;
+            let deleting = true;
+
+            function typeRole() {
+
+                const currentRole = roles[roleIndex];
+
+                characterIndex += deleting ? -1 : 1;
+
+                typingText.textContent =
+                    currentRole.substring(0, characterIndex);
+
+                let delay = deleting ? 55 : 95;
+
+                if (!deleting &&
+                    characterIndex === currentRole.length) {
+
+                    deleting = true;
+                    delay = 1300;
+
+                } else if (deleting && characterIndex === 0) {
+
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    delay = 350;
+
+                }
+
+                window.setTimeout(typeRole, delay);
+            }
+
+            window.setTimeout(typeRole, 1300);
+        }
+
+
+        // Scroll reveal animation.
         if ("IntersectionObserver" in window) {
+
             document.body.classList.add("motion-enabled");
 
             const observer = new IntersectionObserver(
                 (entries) => {
+
                     entries.forEach((entry) => {
+
                         if (entry.isIntersecting) {
+
                             entry.target.classList.add("visible");
+
                             observer.unobserve(entry.target);
                         }
+
                     });
+
                 },
                 {
                     threshold: 0.12
                 }
             );
 
-            document.querySelectorAll(".section").forEach((section) => {
-                observer.observe(section);
-            });
+            document.querySelectorAll(".section").forEach(
+                (section) => observer.observe(section)
+            );
         }
 
 
-        // Show the back-to-top button after scrolling down.
+        // Back-to-top button.
         const topButton = document.getElementById("topButton");
 
         window.addEventListener("scroll", () => {
+
             if (window.scrollY > 300) {
                 topButton.classList.add("show");
             } else {
                 topButton.classList.remove("show");
             }
+
         });
 
 
-        // Smoothly return to the top when the button is clicked.
+        // Smooth scroll to top.
         topButton.addEventListener("click", () => {
+
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"
             });
+
         });
+
     </script>
 
 </body>
